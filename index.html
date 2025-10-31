@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사아트 | 뉴스로 배우는 경제</title>
+  <meta name="description" content="20‒30대를 위한 미니멀 경제 뉴스 & 해설. 오늘의 경제를 쉽게 배우세요.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --brand:#111827;
+      --accent:#2563eb;
+      --card:#f8fafc;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b0f1a;
+        --fg:#e5e7eb;
+        --muted:#94a3b8;
+        --line:#1f2937;
+        --brand:#e5e7eb;
+        --accent:#60a5fa;
+        --card:#0f172a;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", Arial, "Segoe UI Emoji", "Segoe UI Symbol"; }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .logo{font-weight:700;letter-spacing:-0.2px}
+    .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+    nav{display:flex;gap:10px;align-items:center}
+    .hero{border:1px solid var(--line);border-radius:16px;padding:28px;background:linear-gradient(180deg, var(--card), transparent);display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+    .hero h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero figure{margin:0}
+    .hero img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+    .thumb{aspect-ratio:16/9;background:#dbeafe;border-bottom:1px solid var(--line)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .body{padding:14px 14px 16px}
+    .kicker{font-size:12px;color:var(--muted)}
+    .title{margin:6px 0 8px;font-weight:700;line-height:1.3}
+    .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+    .meta .dot{width:3px;height:3px;background:var(--muted);border-radius:50%}
+    .readmore{margin-top:auto;padding:12px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:600}
+    .pill{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+    section{margin-top:32px}
+    h2{font-size:20px;margin:0 0 12px}
+    .list{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+    .list .mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+    .mini + .mini{margin-top:8px}
+    .mini .t{font-weight:600}
+    .mini .s{color:var(--muted);font-size:14px;margin-top:6px}
+    .gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gloss .g{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+    .g .k{font-weight:700;margin-bottom:6px}
+    .newsletter{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+    input,button{font:inherit}
+    .field{display:flex;gap:8px}
+    input[type="email"]{flex:1;border:1px solid var(--line);background:transparent;padding:10px 12px;border-radius:10px;color:var(--fg)}
+    button{border:1px solid var(--line);background:var(--brand);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:700}
+    footer{margin:40px 0 16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .list{grid-template-columns:1fr}
+      .newsletter{grid-template-columns:1fr}
+      .gloss{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .gloss{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">사아트</div>
+      <nav>
+        <span class="tag">뉴스로 배우는 경제</span>
+        <a class="tag" href="#latest">최신 뉴스</a>
+        <a class="tag" href="#glossary">초보 사전</a>
+        <a class="tag" href="#newsletter">뉴스레터</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>20‒30대를 위한<br/>미니멀 경제 아카이브</h1>
+        <p>복잡한 전문용어 대신 핵심만. 오늘의 경제 이슈를 <b>짧게 읽고</b> <b>길게 이해</b>하세요.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="pill">금리</span>
+          <span class="pill">인플레이션</span>
+          <span class="pill">환율</span>
+          <span class="pill">AI·산업</span>
+          <span class="pill">한국경제</span>
+        </div>
+      </div>
+      <figure>
+        <!-- 데모 이미지 -->
+        <img alt="미니멀 경제 일러스트 데모" src="https://picsum.photos/800/480?random=12">
+      </figure>
+    </section>
+
+    <!-- FEATURED -->
+    <section id="latest">
+      <h2>오늘의 핵심 6선</h2>
+      <div class="grid">
+        <!-- 1 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=101" alt="미국 연준"></div>
+          <div class="body">
+            <div class="kicker">금리 · 미국</div>
+            <div class="title">연준, 기준금리 25bp 인하… 목표범위 3.75%‒4.00%</div>
+            <div class="s">양적긴축(QT) 12월 1일 종료 예고 보도. 연준은 “추가 인하는 확정 아님”이라는 신중론도 병행.</div>
+            <div class="meta"><span>2025-10-29</span><span class="dot"></span><span>원문 2건</span></div>
+          </div>
+          <a class="readmore" href="https://timesofindia.indiatimes.com/business/international-business/fomc-meet-october-2025-highlights-us-federal-reserve-rate-cut-jerome-powell-commentary-inflation-economy-outlook-us-president-donald-trump-tariffs/articleshow/124912543.cms" target="_blank" rel="noopener">
+            자세히 보기 <span>↗</span>
+          </a>
+        </article>
+
+        <!-- 2 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=102" alt="IMF 세계경제전망"></div>
+          <div class="body">
+            <div class="kicker">세계경제 · IMF</div>
+            <div class="title">IMF WEO(10월): 2025년 세계 성장률 3.2% 전망</div>
+            <div class="s">AI 투자·완화된 관세 영향으로 소폭 상향. 다만 중기 성장둔화 리스크는 여전.</div>
+            <div class="meta"><span>2025-10-14</span><span class="dot"></span><span>IMF 보고서</span></div>
+          </div>
+          <a class="readmore" href="https://www.imf.org/en/Publications/WEO/Issues/2025/10/14/world-economic-outlook-october-2025" target="_blank" rel="noopener">
+            보고서 보기 <span>↗</span>
+          </a>
+        </article>
+
+        <!-- 3 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=103" alt="한국 산업생산"></div>
+          <div class="body">
+            <div class="kicker">한국경제</div>
+            <div class="title">9월 산업생산 전월比 -1.2%… 8월 반등 후 재하락</div>
+            <div class="s">제조업 변동성 확대. 향후 수출·설비투자 흐름 관건.</div>
+            <div class="meta"><span>2025-10-31</span><span class="dot"></span><span>속보</span></div>
+          </div>
+          <a class="readmore" href="https://tradingeconomics.com/south-korea/industrial-production-mom/news/497877" target="_blank" rel="noopener">
+            지표 확인 <span>↗</span>
+          </a>
+        </article>
+
+        <!-- 4 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=104" alt="한국은행"></div>
+          <div class="body">
+            <div class="kicker">한국경제 · 정책</div>
+            <div class="title">한은: 2025년 성장률 0.9%대 전망 유지(10월 동향)</div>
+            <div class="s">소비·수출 개선 속도는 완만. 10월 지표 일정도 함께 공지.</div>
+            <div class="meta"><span>2025-10-28</span><span class="dot"></span><span>보도자료</span></div>
+          </div>
+          <a class="readmore" href="https://www.bok.or.kr/eng/main/main.do" target="_blank" rel="noopener">
+            한은 사이트 <span>↗</span>
+          </a>
+        </article>
+
+        <!-- 5 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=105" alt="중국 청년실업"></div>
+          <div class="body">
+            <div class="kicker">중국경제</div>
+            <div class="title">중국 16‒24세(학생 제외) 청년실업률 9월 17.7%</div>
+            <div class="s">부동산 침체·소비 부진 지속. 노동시장 압박 고조.</div>
+            <div class="meta"><span>2025-10</span><span class="dot"></span><span>지표</span></div>
+          </div>
+          <a class="readmore" href="https://tradingeconomics.com/china/youth-unemployment-rate" target="_blank" rel="noopener">
+            지표 확인 <span>↗</span>
+          </a>
+        </article>
+
+        <!-- 6 -->
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/800/450?random=106" alt="AI 투자와 성장"></div>
+          <div class="body">
+            <div class="kicker">미국 · AI</div>
+            <div class="title">IMF “AI 투자 붐이 美 급락 방어”… 성장률 2025년 2.0%</div>
+            <div class="s">금융여건 완화·주가 상승 견인, 인플레이션 상방 리스크 병존.</div>
+            <div class="meta"><span>2025-10-14</span><span class="dot"></span><span>분석 기사</span></div>
+          </div>
+          <a class="readmore" href="https://www.reuters.com/world/china/imf-lifts-growth-outlook-more-benign-tariffs-revived-us-china-trade-war-looms-2025-10-14/" target="_blank" rel="noopener">
+            Reuters 원문 <span>↗</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="glossary">
+      <h2>초보자를 위한 1문장 사전</h2>
+      <div class="gloss">
+        <div class="g">
+          <div class="k">기준금리</div>
+          <div>중앙은행이 시중금리의 기준으로 삼는 금리로, 올리면 대출이 비싸지고 내리면 싸져 소비·투자에 영향을 줍니다.</div>
+        </div>
+        <div class="g">
+          <div class="k">양적긴축(QT)</div>
+          <div>중앙은행이 보유한 채권을 줄여 시중에 풀린 돈을 회수하는 정책으로, 대체로 시장금리를 끌어올리는 효과가 있습니다.</div>
+        </div>
+        <div class="g">
+          <div class="k">산업생산</div>
+          <div>공장·광공업 생산량의 변화를 뜻하며 경기의 현재 흐름을 확인할 때 많이 보는 지표입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE LISTS -->
+    <section>
+      <h2>짧게 보는 추가 읽을거리</h2>
+      <div class="list">
+        <div>
+          <article class="mini">
+            <div class="t">한국 10월 지표 발표 캘린더</div>
+            <div class="s">GDP 속보치(10/29), BSI·ESI(10/29), 재무제표 분석(10/31) 등. <a href="https://www.bok.or.kr/eng/stats/statsPublictSchdul/listCldr.do?menuNo=400359" target="_blank" rel="noopener">보기 ↗</a></div>
+          </article>
+          <article class="mini">
+            <div class="t">중국 소비 약화와 물가</div>
+            <div class="s">소비 둔화·부동산 침체·청년실업 등 압력 지속. <a href="https://finance.yahoo.com/news/china-consumer-spending-falls-pressure-035950390.html" target="_blank" rel="noopener">보기 ↗</a></div>
+          </article>
+          <article class="mini">
+            <div class="t">연준의 다음 스텝?</div>
+            <div class="s">추가 인하는 “확정 아님” 신중론. <a href="https://timesofindia.indiatimes.com/business/international-business/fomc-meet-october-2025-highlights-us-federal-reserve-rate-cut-jerome-powell-commentary-inflation-economy-outlook-us-president-donald-trump-tariffs/articleshow/124912543.cms" target="_blank" rel="noopener">보기 ↗</a></div>
+          </article>
+        </div>
+        <figure class="mini" style="margin:0">
+          <img src="https://picsum.photos/800/600?random=222" alt="경제 데이터 데모 차트" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line)">
+          <figcaption class="s" style="margin-top:8px">※ 데모 이미지 (실제 데이터 차트로 교체 가능)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="newsletter">
+      <div>
+        <h2 style="margin:0 0 8px">매주 금 — 3분 경제레터</h2>
+        <p style="margin:0;color:var(--muted)">핵심 지표·정책·산업이슈를 3문장으로 요약해 드립니다.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('구독이 접수되었습니다! (데모)')">
+        <div class="field">
+          <input type="email" placeholder="이메일 주소 입력" required>
+          <button type="submit">구독</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div>© 2025 사아트 — Minimal Economics for Young Minds</div>
+      <div>출처는 각 카드의 ‘원문’ 링크를 확인하세요.</div>
+    </footer>
+  </div>
+</body>
+</html>
